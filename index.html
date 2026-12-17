@@ -2,84 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gerald Ruina | IT Student Portfolio</title>
-<meta name="description" content="Portfolio of Gerald T. Ruina, a 2nd-year BSIT student: projects, skills and contact details.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="template/theme.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gerald Ruina | Portfolio</title>
+<script src="auth.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="shader" aria-hidden="true"></canvas>
-
-<nav class="nav" aria-label="Main">
-  <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a>
-  <a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
-</nav>
-
 <main>
-  <section id="home" class="hero">
-    <p class="prose">IT Student</p>
+  <section id="home">
+    <p class="tag">IT Student</p>
     <h1>Hi, I’m Gerald T. Ruina.</h1>
-    <p class="lede">I’m a 2nd-year BSIT student, learning more about computers and technology.</p>
+    <p>I am currently a 2nd-year BSIT student, learning more about computers and technology.</p>
     <div class="btns">
-      <a class="btn primary" href="#projects">View my projects</a>
-      <a class="btn" href="#contact">Contact me</a>
+      <a class="btn fill" href="projects.html">View My Projects</a>
+      <a class="btn" href="contact.html">Contact Me</a>
+      <a class="btn" href="#" id="logout">Log out</a>
     </div>
   </section>
-
-  <section id="about" class="reveal">
-    <h2>About this website</h2>
-    <p class="prose">This website is all about me: my personal information, skills, experiences, and achievements. Its main purpose is to introduce myself, show what I can do, and help me find job opportunities someday. It also lets potential employers learn more about me and see what I can contribute to their company.</p>
-  </section>
-
-  <section id="projects" class="reveal">
-    <h2>My recent projects</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Project One</h3>
-        <p>1st year, 2nd semester HCI1 final project.</p>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
-        <br>
-        <a class="btn" href="https://geraldruina77.netlify.app" target="_blank" rel="noopener">View details</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills" class="reveal">
-    <h2>What I can do</h2>
-    <div class="tags">
-      <span class="tag">HTML &amp; CSS</span><span class="tag">JavaScript</span>
-      <span class="tag">Python</span><span class="tag">Playing chess</span>
-    </div>
-  </section>
-
-  <section id="gallery" class="reveal">
-    <h2>Photo gallery</h2>
-    <div class="grid gallery">
-      <img src="play.jpg" alt="Gerald playing" loading="lazy">
-      <img src="group.jpg" alt="Group photo" loading="lazy">
-      <img src="g10.jpg" alt="Gallery photo 3" loading="lazy">
-    </div>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h2>Let’s talk.</h2>
-    <p class="prose" style="margin-bottom:24px">Have an opportunity or just want to say hi?</p>
-    <ul class="links">
-      <li><a href="mailto:geraldruina2ndyr@gmail.com">Email <span>geraldruina2ndyr@gmail.com</span></a></li>
-      <li><a href="https://github.com/itsmerald" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/gerald-ruina-114493450/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://www.facebook.com/profile.php?id=61557241619027" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.instagram.com/itsmeraldddd" target="_blank" rel="noopener">Instagram</a></li>
-    </ul>
-  </section>
+  <footer>©itsMeRald</footer>
 </main>
 
-<footer>© itsMeRald</footer>
-
-<script src="template/shader.js"></script>
-<script src="template/scroll.js"></script>
+<nav aria-label="Main">
+  <div class="items" style="--i:0">
+    <div class="ind" aria-hidden="true">
+      <svg class="h" viewBox="0 0 100 68" preserveAspectRatio="none"><path d="M-22 66 C6 66 10 5 50 5 C90 5 94 66 122 66"/></svg>
+      <svg class="v" viewBox="0 0 68 100" preserveAspectRatio="none"><path d="M66 -22 C66 6 5 10 5 50 C5 90 66 94 66 122"/></svg>
+    </div>
+    <a href="index.html" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="about.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>About</a>
+    <a href="projects.html"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Projects</a>
+    <a href="skills.html"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Skills</a>
+    <a href="gallery.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Gallery</a>
+    <a href="contact.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
+  </div>
+</nav>
+<script>
+document.getElementById('logout').addEventListener('click', function (e) {
+  e.preventDefault();
+  try { localStorage.removeItem('registered'); } catch (err) {}
+  location.href = 'register.html';
+});
+</script>
 </body>
 </html>
