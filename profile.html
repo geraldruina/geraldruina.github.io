@@ -28,26 +28,48 @@
       <label class="btn" style="cursor:pointer">Change photo<input id="ph" type="file" accept="image/*" hidden></label>
       <a class="btn" href="#" id="logout">Log out</a>
     </div>
+    <p id="pmsg" role="status" style="margin-top:14px;color:#fff"></p>
   </section>
   <footer>©itsMeRald</footer>
 </main>
 <script>
 function get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
-var name=get('pf_name');
-['n','a','g','e'].forEach(function(k){document.getElementById('p'+k).textContent=get('pf_'+{n:'name',a:'age',g:'gender',e:'email'}[k])||'—';});
-var av=document.getElementById('av');
-function show(){var p=get('pf_photo');av.textContent='';
-  if(p){var i=document.createElement('img');i.src=p;i.alt='Profile photo';i.className='avatar';av.replaceWith(i);i.id='av';av=i;}
-  else av.textContent=(name||'?').trim().charAt(0).toUpperCase();}
-show();
-document.getElementById('ph').addEventListener('change',function(e){
-  var f=e.target.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=240;
-    var s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);
-    try{localStorage.setItem('pf_photo',c.toDataURL('image/jpeg',.8));}catch(x){}show();};im.src=r.result;};
-  r.readAsDataURL(f);});
-document.getElementById('logout').addEventListener('click',function(e){e.preventDefault();
-  doLogout();});
+try{localStorage.removeItem('pf_photo')}catch(e){}
+var name=get('pf_name'),av=document.getElementById('av'),pm=document.getElementById('pmsg');
+document.getElementById('pn').textContent=name||'\u2014';
+document.getElementById('pa').textContent=get('pf_age')||'\u2014';
+document.getElementById('pg').textContent=get('pf_gender')||'\u2014';
+document.getElementById('pe').textContent=get('pf_email')||'\u2014';
+function show(src){
+  if(src){av.style.background='url('+src+') center/cover';av.textContent='';}
+  else{av.style.background='';av.textContent=(name||'?').trim().charAt(0).toUpperCase();}
+}
+show('');
+function init(){
+  var uid=window.sbUser.id;
+  sb.from('profiles').select('avatar').eq('id',uid).maybeSingle().then(function(r){
+    if(r.error){pm.textContent='Could not load your photo: '+r.error.message;return;}
+    if(r.data&&r.data.avatar)show(r.data.avatar);
+  });
+  document.getElementById('ph').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){var im=new Image();im.onload=function(){
+      var c=document.createElement('canvas');c.width=c.height=160;
+      var s=Math.min(im.width,im.height);
+      c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);
+      var data=c.toDataURL('image/jpeg',.75);
+      pm.textContent='Saving...';
+      sb.from('profiles').upsert({id:uid,avatar:data,updated_at:new Date().toISOString()}).then(function(r){
+        if(r.error){pm.textContent='Could not save photo: '+r.error.message;return;}
+        show(data);pm.textContent='Photo saved to your account.';
+      });
+    };im.src=rd.result;};
+    rd.readAsDataURL(f);
+  });
+}
+if(window.sbUser)init();else window.addEventListener('authready',init);
+document.getElementById('logout').addEventListener('click',function(e){e.preventDefault();doLogout();});
 </script>
 <script src="nav.js"></script>
 </body>
