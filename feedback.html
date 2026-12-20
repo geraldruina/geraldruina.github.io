@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rate My Service | Rald Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="feedback">
+    <p class="tag">Ratings</p>
+    <h2>Rate my service</h2>
+    <div id="fbSum" class="sum"></div>
+    <form class="reg" id="fbForm">
+      <div><label for="name">Your name (shown as G*****)</label><input type="text" id="name" name="name" required maxlength="40"></div>
+      <div><label>Rating</label><div class="stars" role="group" aria-label="Star rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div></div>
+      <div><label for="message">Feedback</label><textarea id="message" name="message" rows="3" required maxlength="300"></textarea></div>
+      <button type="submit" class="btn fill">Send feedback</button>
+      <p id="fbMsg" role="status"></p>
+    </form>
+    <div id="fbList" class="fblist"></div>
+  </section>
+  <footer>©itsMeRald</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="feedback.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

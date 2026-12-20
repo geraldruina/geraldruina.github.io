@@ -34,7 +34,7 @@ form.addEventListener('submit', async function (e) {
     msg.textContent = 'Sorry, something went wrong. Please try again.';
   } else {
     msg.textContent = 'Thanks, ' + row.name + '! Opening the website...';
-    try { localStorage.setItem('registered', 'true'); } catch (err) {}
+    try { localStorage.setItem('registered', 'true'); localStorage.setItem('pf_name', row.name); localStorage.setItem('pf_age', row.age); localStorage.setItem('pf_gender', row.gender); localStorage.setItem('pf_email', row.email); } catch (err) {}
     form.reset();
     setTimeout(function () { location.href = 'index.html'; }, 1000);
     return;
