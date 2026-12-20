@@ -3,13 +3,24 @@
   var KEY = 'sb_publishable_rLjFHPMjjShjx1aT88ETAA_FIZbIRWP';
   var KEYS = ['registered', 'pf_name', 'pf_age', 'pf_gender', 'pf_email', 'pf_photo'];
   document.documentElement.style.visibility = 'hidden';
+
   window.doLogout = function () {
+    var finished = false;
     var done = function () {
-      try { KEYS.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
-      location.href = 'register.html';
+      if (finished) return;
+      finished = true;
+      try {
+        Object.keys(localStorage).forEach(function (k) {
+          if (k.indexOf('sb-') === 0 || KEYS.indexOf(k) > -1) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+      location.replace('register.html');
     };
-    (window.sb ? window.sb.auth.signOut() : Promise.resolve()).then(done, done);
+    if (!window.sb) { done(); return; }
+    window.sb.auth.signOut({ scope: 'local' }).then(done, done);
+    setTimeout(done, 1500);
   };
+
   var s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
   s.onerror = function () { location.replace('register.html'); };
