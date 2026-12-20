@@ -83,14 +83,21 @@ form.reg button{justify-self:start}
 .hello{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:24px;right:24px;z-index:2;padding:12px 22px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:600;font-size:clamp(.85rem,2.6vw,1.05rem);overflow-wrap:anywhere}
 @media (min-width:900px){.hello{left:140px;right:40px}}
 
-/* nav v2: clean pill highlight */
-.ind svg,.ind .h,.ind .v{display:none!important}
-.ind::before{content:"";position:absolute;inset:7px;border-radius:999px;background:linear-gradient(135deg,#a855f7,#6d28d9);box-shadow:0 6px 18px rgba(168,85,247,.55)}
-@media (min-width:900px){.ind::before{inset:4px 7px}}
-nav a{transition:color .25s}
+/* nav v3: curved bump indicator */
+nav{background:linear-gradient(180deg,rgba(24,10,48,.82),rgba(5,3,10,.9));box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(192,132,252,.12) inset}
+nav::after{content:"";position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#a855f7 20%,#d8b4fe 50%,#a855f7 80%,transparent);box-shadow:0 0 10px rgba(168,85,247,.9)}
+.ind .h{display:block}.ind .v{display:none}
+.ind svg{filter:drop-shadow(0 0 9px rgba(168,85,247,.75))}
+.ind path{fill:rgba(168,85,247,.3);stroke:#c084fc;stroke-width:2}
+nav a{color:rgba(255,255,255,.72);transition:color .25s}
+nav a svg{transition:transform .35s cubic-bezier(.5,1.6,.5,1),filter .3s}
+nav a:not(.on):hover{color:#fff}
 nav a.on{color:#fff}
-nav a:not(.on):hover{color:var(--accent)}
-nav a.on svg{transform:none}
+nav a.on svg{transform:translateY(-5px) scale(1.12);filter:drop-shadow(0 0 7px rgba(216,180,254,.95))}
+@media (min-width:900px){
+nav::after{left:auto;right:0;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,transparent,#a855f7 20%,#d8b4fe 50%,#a855f7 80%,transparent)}
+.ind .h{display:none}.ind .v{display:block}
+nav a.on svg{transform:translateX(3px) scale(1.12)}}
 /* buttons v2 */
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,10,31,.35);background:rgba(255,255,255,.22);border-color:#fff;color:#fff}
@@ -107,3 +114,14 @@ form.reg[hidden]{display:none}
 #logout{position:fixed;z-index:30;top:calc(14px + env(safe-area-inset-top,0px));right:16px;margin:0;padding:10px 20px;font-size:.9rem;background:linear-gradient(135deg,#a855f7,#6d28d9);border-color:transparent;box-shadow:0 8px 22px rgba(124,58,237,.45)}
 .hello{right:118px}
 @media (min-width:900px){.hello{right:140px}}
+
+/* keep the bump inside the bar on the first and last buttons */
+nav{overflow:hidden}
+
+/* show password button */
+.pw{position:relative}
+form.reg .pw input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:rgba(255,255,255,.75);cursor:pointer;transition:color .2s,background .2s}
+.eye:hover{color:#fff;background:rgba(255,255,255,.12)}
+.eye:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
