@@ -1,43 +1,58 @@
+const sb = supabase.createClient('https://rirqudhswjxdqjxlyrky.supabase.co', 'sb_publishable_rLjFHPMjjShjx1aT88ETAA_FIZbIRWP');
+const $ = id => document.getElementById(id);
+const msg = $('authMsg');
 
-const SUPABASE_URL = 'https://rirqudhswjxdqjxlyrky.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_rLjFHPMjjShjx1aT88ETAA_FIZbIRWP';
+sb.auth.getSession().then(({ data }) => { if (data.session) location.replace('index.html'); });
 
+function showTab(t) {
+  const login = t === 'login';
+  $('loginForm').hidden = !login;
+  $('signupForm').hidden = login;
+  $('tabLogin').setAttribute('aria-selected', login);
+  $('tabSignup').setAttribute('aria-selected', !login);
+  msg.textContent = '';
+}
+$('tabLogin').onclick = () => showTab('login');
+$('tabSignup').onclick = () => showTab('signup');
 
-const form = document.getElementById('regForm');
-const msg = document.getElementById('formMsg');
-const configured = !SUPABASE_URL.startsWith('PASTE') && !SUPABASE_ANON_KEY.startsWith('PASTE');
-const db = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+function store(u) {
+  const m = u.user_metadata || {};
+  try {
+    localStorage.setItem('registered', 'true');
+    localStorage.setItem('pf_name', m.name || '');
+    localStorage.setItem('pf_age', m.age || '');
+    localStorage.setItem('pf_gender', m.gender || '');
+    localStorage.setItem('pf_email', u.email || '');
+  } catch (e) {}
+}
+function enter(user) {
+  store(user);
+  msg.textContent = 'Welcome, ' + ((user.user_metadata || {}).name || 'friend') + '! Opening the website...';
+  setTimeout(() => { location.href = 'index.html'; }, 800);
+}
 
-form.addEventListener('submit', async function (e) {
+$('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; msg.textContent = 'Logging in...';
+  const { data, error } = await sb.auth.signInWithPassword({ email: $('lemail').value.trim(), password: $('lpass').value });
+  btn.disabled = false;
+  if (error) { msg.textContent = error.message; return; }
+  enter(data.user);
+});
 
-  if (!db) {
-    msg.textContent = 'Database not connected yet. Add your Supabase URL and key in register.js.';
-    return;
-  }
-
-  const button = form.querySelector('button[type="submit"]');
-  const row = {
-    name: form.name.value.trim(),
-    age: Number(form.age.value),
-    gender: form.gender.value,
-    email: form.email.value.trim()
-  };
-
-  button.disabled = true;
-  msg.textContent = 'Saving...';
-
-  const { error } = await db.from('registrations').insert([row]);
-
-  if (error) {
-    console.error(error);
-    msg.textContent = 'Sorry, something went wrong. Please try again.';
-  } else {
-    msg.textContent = 'Thanks, ' + row.name + '! Opening the website...';
-    try { localStorage.setItem('registered', 'true'); localStorage.setItem('pf_name', row.name); localStorage.setItem('pf_age', row.age); localStorage.setItem('pf_gender', row.gender); localStorage.setItem('pf_email', row.email); } catch (err) {}
-    form.reset();
-    setTimeout(function () { location.href = 'index.html'; }, 1000);
-    return;
-  }
-  button.disabled = false;
+$('signupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('spass').value !== $('spass2').value) { msg.textContent = 'Passwords do not match.'; return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  const info = { name: $('name').value.trim(), age: Number($('age').value), gender: $('gender').value };
+  const email = $('semail').value.trim();
+  btn.disabled = true; msg.textContent = 'Creating your account...';
+  const { data, error } = await sb.auth.signUp({ email, password: $('spass').value, options: { data: info } });
+  btn.disabled = false;
+  if (error) { msg.textContent = error.message; return; }
+  sb.from('registrations').insert([{ ...info, email }]).then(() => {}, () => {});
+  if (data.session) { enter(data.user); return; }
+  msg.textContent = 'Account created! Check your email to confirm it, then log in.';
+  showTab('login'); msg.textContent = 'Account created! Check your email to confirm it, then log in.';
 });

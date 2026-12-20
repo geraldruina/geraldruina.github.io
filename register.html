@@ -6,7 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Register — Gerald Ruina | Portfolio</title>
+    <title>Log in or Sign up</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="stylesheet" href="style.css" />
     <style>
       @media (min-width: 900px) {
@@ -20,30 +23,59 @@
     <main>
       <section id="register">
         <p class="tag">Welcome</p>
-        <h2>Register to enter</h2>
+        <h2>Enter Rald's portfolio</h2>
         <p>
-          Please fill out this short form to view Rald's portfolio and services.
-          Your information will be kept private and secure.
+          Log in to your account, or sign up to view Rald's portfolio and
+          services. Your information is kept private and secure.
         </p>
-        <form class="reg" id="regForm">
+        <div class="tabs" role="tablist">
+          <button
+            type="button"
+            class="btn"
+            id="tabLogin"
+            role="tab"
+            aria-selected="true"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            class="btn"
+            id="tabSignup"
+            role="tab"
+            aria-selected="false"
+          >
+            Sign up
+          </button>
+        </div>
+        <form class="reg" id="loginForm">
+          <div>
+            <label for="lemail">Email address</label
+            ><input type="email" id="lemail" required autocomplete="email" />
+          </div>
+          <div>
+            <label for="lpass">Password</label
+            ><input
+              type="password"
+              id="lpass"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" class="btn fill">Log in</button>
+        </form>
+        <form class="reg" id="signupForm" hidden>
           <div>
             <label for="name">Name</label
-            ><input type="text" id="name" name="name" required />
+            ><input type="text" id="name" required autocomplete="name" />
           </div>
           <div>
             <label for="age">Age</label
-            ><input
-              type="number"
-              id="age"
-              name="age"
-              min="1"
-              max="69"
-              required
-            />
+            ><input type="number" id="age" min="1" max="69" required />
           </div>
           <div>
             <label for="gender">Gender</label>
-            <select id="gender" name="gender" required>
+            <select id="gender" required>
               <option value="">Select...</option>
               <option>Male</option>
               <option>Female</option>
@@ -51,12 +83,36 @@
             </select>
           </div>
           <div>
-            <label for="email">Email Address</label
-            ><input type="email" id="email" name="email" required />
+            <label for="semail">Email address</label
+            ><input type="email" id="semail" required autocomplete="email" />
           </div>
-          <button type="submit" class="btn fill">Submit</button>
-          <p id="formMsg" role="status"></p>
+          <div>
+            <label for="spass">Password (at least 6 characters)</label
+            ><input
+              type="password"
+              id="spass"
+              minlength="6"
+              required
+              autocomplete="new-password"
+            />
+          </div>
+          <div>
+            <label for="spass2">Confirm password</label
+            ><input
+              type="password"
+              id="spass2"
+              minlength="6"
+              required
+              autocomplete="new-password"
+            />
+          </div>
+          <button type="submit" class="btn fill">Create account</button>
         </form>
+        <p
+          id="authMsg"
+          role="status"
+          style="color: #fff; min-height: 1.4em; margin-top: 14px"
+        ></p>
       </section>
       <footer>©itsMeRald</footer>
     </main>

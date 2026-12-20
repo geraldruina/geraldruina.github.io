@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Profile | Rald Portfolio</title>
 <script src="auth.js"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,7 +47,7 @@ document.getElementById('ph').addEventListener('change',function(e){
     try{localStorage.setItem('pf_photo',c.toDataURL('image/jpeg',.8));}catch(x){}show();};im.src=r.result;};
   r.readAsDataURL(f);});
 document.getElementById('logout').addEventListener('click',function(e){e.preventDefault();
-  try{localStorage.removeItem('registered');}catch(x){}location.href='register.html';});
+  doLogout();});
 </script>
 <script src="nav.js"></script>
 </body>
