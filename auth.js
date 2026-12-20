@@ -1,7 +1,7 @@
 (function () {
   var URL = 'https://rirqudhswjxdqjxlyrky.supabase.co';
   var KEY = 'sb_publishable_rLjFHPMjjShjx1aT88ETAA_FIZbIRWP';
-  var KEYS = ['registered', 'pf_name', 'pf_age', 'pf_gender', 'pf_email'];
+  var KEYS = ['registered', 'pf_name', 'pf_age', 'pf_gender', 'pf_email', 'pf_photo'];
   document.documentElement.style.visibility = 'hidden';
   window.doLogout = function () {
     var done = function () {
@@ -27,6 +27,8 @@
         localStorage.setItem('pf_email', u.email || '');
       } catch (e) {}
       document.documentElement.style.visibility = '';
+      window.sbUser = u;
+      window.dispatchEvent(new Event('authready'));
     }, function () { location.replace('register.html'); });
   };
   document.head.appendChild(s);
