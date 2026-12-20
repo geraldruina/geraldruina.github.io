@@ -9,7 +9,7 @@ try{form.name.value=localStorage.getItem('pf_name')||'';}catch(e){}
 async function load(){
   const {data,error}=await db.from('feedback').select('name,rating,message,created_at').order('created_at',{ascending:false}).limit(30);
   list.textContent='';
-  if(error){list.textContent='Could not load feedback yet.';return;}
+  if(error){list.textContent='Could not load feedback: '+error.message;return;}
   if(!data.length){list.textContent='No feedback yet. Be the first to rate.';sum.textContent='';return;}
   const avg=data.reduce((s,r)=>s+r.rating,0)/data.length;
   sum.innerHTML='<b></b><div><div class="star-row"></div><small></small></div>';
@@ -25,6 +25,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='Sending...';
   const {error}=await db.from('feedback').insert([{name:mask(form.name.value),rating,message:form.message.value.trim()}]);
   btn.disabled=false;
-  if(error){console.error(error);msg.textContent='Could not send. Please try again.';return;}
+  if(error){console.error(error);msg.textContent='Could not send: '+error.message;return;}
   msg.textContent='Thanks for your feedback!';form.message.value='';rating=0;paint(0);load();});
 load();
