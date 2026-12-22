@@ -718,3 +718,12 @@ form.reg .pw input {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* background v3: black base, satin folds (bg.js), fine grain, no coloured overlays */
+html{background:#07050d}
+body{background:#07050d}
+body::before{display:none}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;width:auto;height:auto;border-radius:0;filter:none;animation:none;opacity:.07;
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.no-gl body{background:radial-gradient(120% 90% at 70% 10%,#150b2c 0%,#07050d 60%) fixed}
