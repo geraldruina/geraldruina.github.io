@@ -1,4 +1,3 @@
-/* Background: slow satin-like folds in black and violet (WebGL), lit from one side */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var c = document.createElement('canvas');
