@@ -34,7 +34,7 @@ async function load() {
   });
 }
 
-/* one rating per account: replace the form with a thank-you note */
+/* one rating per account lang hoy HAHAHAHAHHAHA */
 function lock(mine) {
   form.hidden = true;
   let box = document.getElementById('fbDone');
